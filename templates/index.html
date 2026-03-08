@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}NurseSim OSCE – Interactive Nursing Simulation{% endblock %}
+{% block body_class %}landing{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">🎓 Virtual OSCE Training Platform</div>
+    <h1 class="hero-title">
+      Master Clinical Skills.<br>
+      <span class="hero-accent">Practice. Learn. Pass.</span>
+    </h1>
+    <p class="hero-subtitle">
+      Simulate real OSCE stations: blood pressure, IV insertion, CPR,
+      medication administration, and ABCDE patient assessment — all in a safe,
+      interactive digital environment.
+    </p>
+
+    <div class="login-card">
+      <h2>Start Your Session</h2>
+      <form action="{{ url_for('login') }}" method="POST" class="login-form">
+        <div class="form-group">
+          <label for="student_name">Full Name</label>
+          <input type="text" id="student_name" name="student_name"
+                 placeholder="e.g. Sarah Nursing" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="student_id">Student ID <span class="optional">(optional)</span></label>
+          <input type="text" id="student_id" name="student_id"
+                 placeholder="e.g. NUR2024001" maxlength="20">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          Enter Simulation Lab &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="monitor-card">
+      <div class="monitor-header">
+        <span class="monitor-title">Patient Monitor</span>
+        <span class="monitor-live">● LIVE</span>
+      </div>
+      <div class="ecg-canvas-wrap">
+        <canvas id="ecgCanvas" width="380" height="70"></canvas>
+      </div>
+      <div class="vitals-grid-hero">
+        <div class="vh-item green">
+          <div class="vh-label">HR</div>
+          <div class="vh-val" id="heroHR">78</div>
+          <div class="vh-unit">bpm</div>
+        </div>
+        <div class="vh-item yellow">
+          <div class="vh-label">BP</div>
+          <div class="vh-val">124<small>/82</small></div>
+          <div class="vh-unit">mmHg</div>
+        </div>
+        <div class="vh-item cyan">
+          <div class="vh-label">SpO₂</div>
+          <div class="vh-val" id="heroSpo2">98</div>
+          <div class="vh-unit">%</div>
+        </div>
+        <div class="vh-item white">
+          <div class="vh-label">RR</div>
+          <div class="vh-val">16</div>
+          <div class="vh-unit">/min</div>
+        </div>
+        <div class="vh-item orange">
+          <div class="vh-label">TEMP</div>
+          <div class="vh-val">36.8</div>
+          <div class="vh-unit">°C</div>
+        </div>
+        <div class="vh-item purple">
+          <div class="vh-label">MAP</div>
+          <div class="vh-val">96</div>
+          <div class="vh-unit">mmHg</div>
+        </div>
+      </div>
+      <div class="monitor-footer">
+        <span class="mf-item">🔋 Sinus Rhythm</span>
+        <span class="mf-item">📡 Monitoring Active</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="stations-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>5 Interactive OSCE Stations</h2>
+      <p>Each station mirrors a real clinical examination with timer, scoring, and detailed feedback.</p>
+    </div>
+    <div class="stations-grid">
+      <div class="station-card">
+        <div class="sc-icon">💉</div>
+        <h3>Blood Pressure</h3>
+        <p>Sphygmomanometer technique, cuff placement, gauge reading, and clinical interpretation.</p>
+        <span class="badge beginner">Beginner · 8 min</span>
+      </div>
+      <div class="station-card">
+        <div class="sc-icon">🩹</div>
+        <h3>IV Line Insertion</h3>
+        <p>Peripheral cannulation: site selection, aseptic non-touch technique, and post-insertion care.</p>
+        <span class="badge intermediate">Intermediate · 9 min</span>
+      </div>
+      <div class="station-card">
+        <div class="sc-icon">💊</div>
+        <h3>Medication – 5 Rights</h3>
+        <p>Patient identity, prescription verification, dose calculation, route, and timing.</p>
+        <span class="badge beginner">Beginner · 7 min</span>
+      </div>
+      <div class="station-card featured">
+        <div class="sc-icon">❤️</div>
+        <h3>CPR / BLS</h3>
+        <p>Interactive compression game! Perform 30 compressions at 100–120/min. AED use included.</p>
+        <span class="badge advanced">Advanced · 8 min</span>
+      </div>
+      <div class="station-card">
+        <div class="sc-icon">🩺</div>
+        <h3>ABCDE Assessment</h3>
+        <p>Systematic assessment of a deteriorating patient and SBAR escalation communication.</p>
+        <span class="badge intermediate">Intermediate · 8 min</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-bar">
+  <div class="container">
+    <div class="fb-grid">
+      <div class="fb-item">
+        <span class="fb-icon">⏱️</span>
+        <span>Real OSCE timers</span>
+      </div>
+      <div class="fb-item">
+        <span class="fb-icon">📊</span>
+        <span>Instant scoring & feedback</span>
+      </div>
+      <div class="fb-item">
+        <span class="fb-icon">🎯</span>
+        <span>Clinical rationale per step</span>
+      </div>
+      <div class="fb-item">
+        <span class="fb-icon">🏆</span>
+        <span>Progress tracking</span>
+      </div>
+      <div class="fb-item">
+        <span class="fb-icon">🔁</span>
+        <span>Unlimited retries</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// ── Animated ECG canvas (hero page) ──────────────────────────────────────────
+(function () {
+  const canvas = document.getElementById('ecgCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  let x = 0;
+  const speed = 3;
+
+  // ECG waveform data points (normalised 0–1)
+  const wave = [
+    [0, 0.5], [0.05, 0.5], [0.07, 0.45], [0.09, 0.55], [0.11, 0.5],
+    [0.14, 0.5], [0.16, 0.15], [0.18, 0.85], [0.20, 0.35], [0.22, 0.5],
+    [0.28, 0.5], [0.30, 0.42], [0.36, 0.42], [0.38, 0.5],
+    [0.5, 0.5]
+  ];
+
+  function waveY(t) {
+    const tMod = ((t % 1) + 1) % 1;
+    for (let i = 0; i < wave.length - 1; i++) {
+      const [x0, y0] = wave[i];
+      const [x1, y1] = wave[i + 1];
+      if (tMod >= x0 && tMod <= x1) {
+        const frac = (tMod - x0) / (x1 - x0);
+        return (y0 + (y1 - y0) * frac) * H;
+      }
+    }
+    return H * 0.5;
+  }
+
+  let offset = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = '#00e676';
+    ctx.lineWidth = 2;
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = '#00e676';
+    ctx.beginPath();
+    for (let px = 0; px < W; px++) {
+      const t = (px / W) - offset;
+      const y = waveY(t);
+      px === 0 ? ctx.moveTo(px, y) : ctx.lineTo(px, y);
+    }
+    ctx.stroke();
+    offset += speed / W / 60;
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // Animate HR counter
+  let hr = 78, dir = 1;
+  setInterval(() => {
+    hr += dir;
+    if (hr >= 82 || hr <= 75) dir *= -1;
+    const el = document.getElementById('heroHR');
+    if (el) el.textContent = hr;
+  }, 600);
+})();
+</script>
+{% endblock %}

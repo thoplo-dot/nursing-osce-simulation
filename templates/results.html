@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Results – NurseSim OSCE{% endblock %}
+{% block body_class %}results-page{% endblock %}
+
+{% block content %}
+<div class="results-container" id="resultsContainer">
+  <div class="loading-spinner">Loading results…</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const result = JSON.parse(sessionStorage.getItem('osceResult') || 'null');
+  const container = document.getElementById('resultsContainer');
+
+  if (!result) {
+    container.innerHTML = `
+      <div class="results-error">
+        <p>No results data found.</p>
+        <a href="/dashboard" class="btn btn-primary">Back to Dashboard</a>
+      </div>`;
+    return;
+  }
+
+  const pct = result.percentage;
+  const passed = result.passed;
+  const circumference = 2 * Math.PI * 52;
+  const dashOffset = circumference * (1 - pct / 100);
+
+  let stepsHTML = '';
+  (result.step_results || []).forEach((s, i) => {
+    stepsHTML += `
+      <div class="step-result ${s.correct ? 'sr-correct' : 'sr-incorrect'}">
+        <div class="sr-header">
+          <span class="sr-num">Step ${i + 1}</span>
+          <span class="sr-title">${s.step_title || ''}</span>
+          <span class="sr-pts ${s.correct ? 'pts-full' : 'sr-partial'}">
+            ${s.points_earned}/${s.max_points} pts
+          </span>
+          <span class="sr-icon">${s.correct ? '✓' : '✗'}</span>
+        </div>
+        <div class="sr-body">
+          <div class="sr-row"><strong>Your answer:</strong> ${s.student_answer_display || '–'}</div>
+          ${!s.correct ? `<div class="sr-row correct-ans"><strong>Correct answer:</strong> ${s.correct_answer_display || '–'}</div>` : ''}
+          <div class="sr-explanation">${s.explanation || ''}</div>
+        </div>
+      </div>`;
+  });
+
+  const mins = Math.floor((result.time_taken || 0) / 60);
+  const secs = Math.floor((result.time_taken || 0) % 60);
+
+  container.innerHTML = `
+    <div class="results-card">
+      <div class="results-top ${passed ? 'top-pass' : 'top-fail'}">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" class="ring-track"/>
+            <circle cx="60" cy="60" r="52" class="ring-fill"
+              style="stroke-dasharray:${circumference};stroke-dashoffset:${dashOffset};
+                     stroke:${passed ? '#27ae60' : '#e74c3c'}"/>
+          </svg>
+          <div class="score-ring-text">
+            <div class="score-pct">${pct}%</div>
+            <div class="score-label">${passed ? 'PASS' : 'FAIL'}</div>
+          </div>
+        </div>
+
+        <div class="results-summary">
+          <h1>${result.scenario_title}</h1>
+          <div class="summary-chips">
+            <div class="chip ${passed ? 'chip-pass' : 'chip-fail'}">
+              ${passed ? '✓ PASSED' : '✗ FAILED'} – ${pct}%
+              <small>(Pass mark: 70%)</small>
+            </div>
+            <div class="chip chip-neutral">
+              Score: ${result.score} / ${result.max_score} points
+            </div>
+            <div class="chip chip-neutral">
+              Time: ${mins}:${String(secs).padStart(2, '0')}
+            </div>
+          </div>
+          <p class="${passed ? 'msg-pass' : 'msg-fail'}">
+            ${passed
+              ? '🎉 Excellent work! You have demonstrated competency in this OSCE station.'
+              : '📖 Review the clinical rationale below and retry to improve your score.'}
+          </p>
+        </div>
+      </div>
+
+      <div class="step-breakdown">
+        <h2>Step-by-Step Breakdown</h2>
+        ${stepsHTML}
+      </div>
+
+      <div class="results-actions">
+        <a href="/scenario/${result.scenario_id}" class="btn btn-outline">🔁 Retry Station</a>
+        <a href="/dashboard" class="btn btn-primary">← Dashboard</a>
+      </div>
+    </div>`;
+})();
+</script>
+{% endblock %}

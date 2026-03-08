@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}{{ scenario.title }} – NurseSim OSCE{% endblock %}
+{% block body_class %}scenario-page{% endblock %}
+
+{% block head %}
+<style>
+  .navbar { position: sticky; top: 0; z-index: 100; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="sim-layout">
+
+  <!-- LEFT PANEL: Patient Info + Vitals -->
+  <aside class="sim-sidebar">
+    <div class="patient-card">
+      <div class="patient-header">
+        <div class="patient-avatar">{{ scenario.patient.gender[0] }}</div>
+        <div>
+          <div class="patient-name">{{ scenario.patient.name }}</div>
+          <div class="patient-age">{{ scenario.patient.age }} y/o · {{ scenario.patient.gender }}</div>
+        </div>
+      </div>
+      <div class="patient-condition">{{ scenario.patient.condition }}</div>
+    </div>
+
+    <div class="vitals-monitor">
+      <div class="vm-header">
+        <span>Patient Monitor</span>
+        <span class="vm-live">● LIVE</span>
+      </div>
+      <canvas id="simEcg" width="240" height="55"></canvas>
+      <div class="vm-grid">
+        <div class="vm-vital green">
+          <div class="vm-label">HR</div>
+          <div class="vm-val">{{ scenario.patient.vitals.hr }}</div>
+          <div class="vm-unit">bpm</div>
+        </div>
+        <div class="vm-vital yellow">
+          <div class="vm-label">BP</div>
+          <div class="vm-val" style="font-size:1rem">{{ scenario.patient.vitals.bp }}</div>
+          <div class="vm-unit">mmHg</div>
+        </div>
+        <div class="vm-vital cyan">
+          <div class="vm-label">SpO₂</div>
+          <div class="vm-val">{{ scenario.patient.vitals.spo2 }}</div>
+          <div class="vm-unit">%</div>
+        </div>
+        <div class="vm-vital white">
+          <div class="vm-label">RR</div>
+          <div class="vm-val">{{ scenario.patient.vitals.rr }}</div>
+          <div class="vm-unit">/min</div>
+        </div>
+        <div class="vm-vital orange">
+          <div class="vm-label">TEMP</div>
+          <div class="vm-val">{{ scenario.patient.vitals.temp }}</div>
+          <div class="vm-unit">°C</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-progress-panel">
+      <div class="spp-header">Progress</div>
+      <div id="stepDots" class="step-dots"></div>
+      <div id="scoreDisplay" class="score-display">
+        Score: <span id="currentScore">0</span> / <span id="maxScore">0</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN PANEL: Simulation Engine -->
+  <main class="sim-main">
+    <!-- Top bar: scenario title + timer -->
+    <div class="sim-topbar">
+      <div class="sim-title">
+        <span class="sim-icon">{{ scenario.icon }}</span>
+        <div>
+          <div class="sim-scenario-name">{{ scenario.title }}</div>
+          <div id="stepLabel" class="sim-step-label">Step 1 of {{ scenario.steps | length }}</div>
+        </div>
+      </div>
+      <div class="timer-wrap">
+        <svg class="timer-ring" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="26" class="timer-track"/>
+          <circle cx="30" cy="30" r="26" class="timer-fill" id="timerCircle"/>
+        </svg>
+        <div id="timerDisplay" class="timer-display">{{ (scenario.time_limit // 60) }}:00</div>
+      </div>
+    </div>
+
+    <!-- Step content (rendered by JS) -->
+    <div id="stepContent" class="step-content">
+      <div class="loading-spinner">Loading scenario…</div>
+    </div>
+
+    <!-- Feedback area -->
+    <div id="feedbackArea" class="feedback-area hidden"></div>
+
+    <!-- Navigation buttons -->
+    <div class="sim-nav">
+      <button id="submitBtn" class="btn btn-primary btn-submit" onclick="SimEngine.submitStep()">
+        Submit Answer
+      </button>
+      <button id="nextBtn" class="btn btn-success btn-next hidden" onclick="SimEngine.nextStep()">
+        Next Step &rarr;
+      </button>
+      <button id="finishBtn" class="btn btn-success btn-next hidden" onclick="SimEngine.finish()">
+        Complete Scenario ✓
+      </button>
+    </div>
+  </main>
+</div>
+
+<!-- Pass scenario data to JS (answers already stripped server-side) -->
+<script>
+const SCENARIO = {{ scenario | tojson }};
+const STUDENT_ID = "{{ student_id }}";
+const STUDENT_NAME = "{{ student_name }}";
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/simulation.js') }}"></script>
+{% endblock %}

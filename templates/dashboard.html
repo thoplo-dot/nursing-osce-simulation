@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – NurseSim OSCE{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+  <div class="container">
+    <div class="dh-left">
+      <h1>Welcome back, <span class="accent">{{ student_name }}</span></h1>
+      <p>Student ID: <code>{{ student_id }}</code> &nbsp;|&nbsp; Select a station below to begin your OSCE practice.</p>
+    </div>
+    <div class="dh-stats">
+      {% set completed = best_scores | length %}
+      {% set total = scenarios | length %}
+      {% set passed = best_scores.values() | selectattr('passed') | list | length %}
+      <div class="stat-chip">
+        <div class="stat-num">{{ completed }}/{{ total }}</div>
+        <div class="stat-label">Attempted</div>
+      </div>
+      <div class="stat-chip green">
+        <div class="stat-num">{{ passed }}</div>
+        <div class="stat-label">Passed</div>
+      </div>
+      {% if completed > 0 %}
+      {% set avg = (best_scores.values() | map(attribute='percentage') | sum / completed) | round(1) %}
+      <div class="stat-chip blue">
+        <div class="stat-num">{{ avg }}%</div>
+        <div class="stat-label">Avg Score</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="scenarios-grid">
+    {% for scenario in scenarios %}
+    {% set score = best_scores.get(scenario.id) %}
+    <div class="scenario-card {% if score %}attempted{% endif %} {% if score and score.passed %}passed{% endif %}">
+      <div class="sc-header">
+        <span class="sc-icon">{{ scenario.icon }}</span>
+        <div class="sc-badges">
+          <span class="badge diff-{{ scenario.difficulty | lower }}">{{ scenario.difficulty }}</span>
+          <span class="badge cat">{{ scenario.category }}</span>
+        </div>
+      </div>
+
+      <h3 class="sc-title">{{ scenario.title }}</h3>
+      <p class="sc-desc">{{ scenario.description }}</p>
+
+      <div class="sc-meta">
+        <span class="sc-meta-item">⏱️ {{ (scenario.time_limit // 60) }} min</span>
+        <span class="sc-meta-item">📋 {{ scenario.steps | length }} steps</span>
+        <span class="sc-meta-item">🎯 Pass: {{ scenario.pass_mark }}%</span>
+      </div>
+
+      <div class="sc-patient">
+        <strong>Patient:</strong> {{ scenario.patient.name }}, {{ scenario.patient.age }}y/o
+        <br><span class="patient-condition">{{ scenario.patient.condition[:80] }}{% if scenario.patient.condition | length > 80 %}…{% endif %}</span>
+      </div>
+
+      {% if score %}
+      <div class="sc-result {% if score.passed %}result-pass{% else %}result-fail{% endif %}">
+        <div class="result-score">{{ score.percentage }}%</div>
+        <div class="result-detail">
+          <span class="result-badge {% if score.passed %}pass{% else %}fail{% endif %}">
+            {% if score.passed %}✓ PASSED{% else %}✗ FAILED{% endif %}
+          </span>
+          <span class="result-pts">{{ score.score }}/{{ score.max_score }} pts</span>
+        </div>
+      </div>
+      {% endif %}
+
+      <a href="{{ url_for('scenario_view', scenario_id=scenario.id) }}"
+         class="btn {% if score %}btn-outline{% else %}btn-primary{% endif %} btn-block sc-btn">
+        {% if score %}Retry Station{% else %}Start Station →{% endif %}
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if best_scores %}
+  <div class="leaderboard-section">
+    <h2>🏆 Leaderboard</h2>
+    <div id="leaderboardTable" class="lb-loading">Loading scores…</div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+fetch('/api/leaderboard')
+  .then(r => r.json())
+  .then(data => {
+    const el = document.getElementById('leaderboardTable');
+    if (!el) return;
+    if (!data.length) { el.innerHTML = '<p class="lb-empty">No scores yet. Be the first!</p>'; return; }
+    let html = `<table class="lb-table">
+      <thead><tr><th>#</th><th>Student</th><th>Station</th><th>Score</th><th>Status</th></tr></thead><tbody>`;
+    data.slice(0, 10).forEach((s, i) => {
+      html += `<tr class="${s.passed ? 'lb-pass' : ''}">
+        <td>${i + 1}</td>
+        <td>${s.student_name}</td>
+        <td>${s.scenario_title}</td>
+        <td><strong>${s.percentage}%</strong></td>
+        <td>${s.passed ? '<span class="lb-badge pass">PASS</span>' : '<span class="lb-badge fail">FAIL</span>'}</td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+    el.innerHTML = html;
+    el.className = '';
+  })
+  .catch(() => {
+    const el = document.getElementById('leaderboardTable');
+    if (el) el.innerHTML = '';
+  });
+</script>
+{% endblock %}

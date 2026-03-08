@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}NurseSim OSCE{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="{{ url_for('index') }}" class="nav-brand">
+      <span class="brand-icon">🏥</span>
+      <span class="brand-text">NurseSim <strong>OSCE</strong></span>
+    </a>
+    {% if session.get('student_name') %}
+    <div class="nav-right">
+      <div class="nav-user">
+        <span class="student-avatar">{{ session.student_name[0].upper() }}</span>
+        <div class="nav-user-info">
+          <span class="nav-name">{{ session.student_name }}</span>
+          <span class="nav-id">ID: {{ session.get('student_id', '') }}</span>
+        </div>
+      </div>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">Dashboard</a>
+      <a href="{{ url_for('logout') }}" class="btn btn-ghost-sm">Logout</a>
+    </div>
+    {% endif %}
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

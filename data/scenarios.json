@@ -1,0 +1,680 @@
+{
+  "scenarios": [
+    {
+      "id": "blood_pressure",
+      "title": "Blood Pressure Measurement",
+      "description": "Correctly measure and document a patient's blood pressure using a manual sphygmomanometer.",
+      "icon": "\ud83d\udca9",
+      "difficulty": "Beginner",
+      "category": "Vital Signs",
+      "time_limit": 480,
+      "pass_mark": 70,
+      "patient": {
+        "name": "Mr. Ahmed Hassan",
+        "age": 62,
+        "gender": "Male",
+        "condition": "Known hypertensive, here for 6-month routine check-up",
+        "vitals": { "bp": "152/94", "hr": 76, "rr": 14, "temp": 36.6, "spo2": 98 }
+      },
+      "steps": [
+        {
+          "index": 0,
+          "type": "single_select",
+          "title": "Hand Hygiene",
+          "prompt": "Before approaching Mr. Hassan to measure his blood pressure, what is your FIRST clinical action?",
+          "context": "Mr. Hassan is seated in the outpatient clinic. You have your equipment trolley nearby.",
+          "options": [
+            "Apply the BP cuff immediately to save time",
+            "Perform hand hygiene using soap and water or alcohol gel",
+            "Take the patient\u2019s pulse to check heart rate first",
+            "Inflate the cuff to 200 mmHg as a baseline check"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "Hand hygiene is the single most effective infection control measure and must occur before any patient contact. This is a critical step \u2013 failure is an automatic deduction in OSCE assessments."
+        },
+        {
+          "index": 1,
+          "type": "multi_select",
+          "title": "Equipment Preparation",
+          "prompt": "Select ALL equipment required for a manual blood pressure measurement.",
+          "context": "You are at the equipment trolley preparing for the procedure.",
+          "options": [
+            "Aneroid sphygmomanometer (BP cuff)",
+            "Stethoscope",
+            "Alcohol wipe (for stethoscope earpieces)",
+            "Thermometer",
+            "Documentation chart and pen",
+            "Ophthalmoscope",
+            "IV cannula"
+          ],
+          "correct_answer": [0, 1, 2, 4],
+          "partial_credit": true,
+          "points": 15,
+          "explanation": "Required items: sphygmomanometer, stethoscope, alcohol wipe to clean earpieces, and documentation materials. A thermometer, ophthalmoscope, and IV cannula are not needed for BP measurement."
+        },
+        {
+          "index": 2,
+          "type": "single_select",
+          "title": "Patient Interaction",
+          "prompt": "Before applying the cuff, what must you do?",
+          "context": "You approach Mr. Hassan with your equipment.",
+          "options": [
+            "Apply the cuff first, then explain what you are doing",
+            "Introduce yourself, confirm patient identity (name + DOB), explain the procedure, and gain consent",
+            "Ask a colleague to confirm you have the right patient",
+            "Check only the allergy band and proceed"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "Always: introduce yourself (name and role), confirm patient identity using two identifiers, explain the procedure clearly, and obtain verbal consent before any clinical contact."
+        },
+        {
+          "index": 3,
+          "type": "single_select",
+          "title": "Cuff Placement",
+          "prompt": "Mr. Hassan is seated with feet flat on the floor. Where should the BP cuff be placed?",
+          "context": "His arm is resting on the chair arm at approximately heart level.",
+          "options": [
+            "Over clothing for convenience",
+            "2\u20133 cm above the antecubital fossa (inner elbow), bladder centred over the brachial artery, on a bare arm",
+            "At the wrist level",
+            "As high up the upper arm as possible"
+          ],
+          "correct_answer": 1,
+          "points": 15,
+          "explanation": "The cuff must be applied on a bare arm, 2\u20133 cm above the antecubital fossa, with the bladder centred over the brachial artery. Clothing causes falsely elevated readings. The arm must be at heart level."
+        },
+        {
+          "index": 4,
+          "type": "bp_gauge",
+          "title": "Read the Gauge \u2013 Systolic",
+          "prompt": "The gauge shows a reading at the point the first Korotkoff sound was heard. What is the SYSTOLIC blood pressure?",
+          "context": "You have inflated the cuff and are slowly deflating while listening with the stethoscope. Enter the mmHg reading from the gauge below.",
+          "gauge_display": {
+            "needle_position_mmhg": 152,
+            "range_min": 0,
+            "range_max": 300
+          },
+          "gauge_validation": {
+            "correct_answer": 152,
+            "tolerance_mmhg": 4
+          },
+          "points": 20,
+          "explanation": "The systolic pressure is recorded when the FIRST Korotkoff sound is heard during deflation. The gauge reads 152 mmHg. Common errors include misreading by 2\u20134 mmHg due to parallax or unclear markings."
+        },
+        {
+          "index": 5,
+          "type": "input",
+          "title": "Diastolic Reading",
+          "prompt": "As you continue deflating, the Korotkoff sounds disappeared. The gauge reads 94 mmHg at that point. What diastolic value do you record?",
+          "context": "Enter the diastolic blood pressure as a number only (in mmHg).",
+          "input_type": "number",
+          "unit": "mmHg",
+          "placeholder": "e.g. 80",
+          "correct_value": 94,
+          "tolerance": 4,
+          "points": 15,
+          "explanation": "The diastolic pressure is recorded at Phase 5 of the Korotkoff sounds \u2013 when sounds COMPLETELY disappear. Reading: 94 mmHg. Mr. Hassan\u2019s blood pressure is therefore 152/94 mmHg."
+        },
+        {
+          "index": 6,
+          "type": "single_select",
+          "title": "Interpret the Reading",
+          "prompt": "Mr. Hassan\u2019s blood pressure is 152/94 mmHg. How do you classify this reading?",
+          "context": "You must interpret the reading and determine the appropriate clinical action.",
+          "options": [
+            "Normal (below 120/80 mmHg) \u2013 no action needed",
+            "Elevated / Pre-hypertension \u2013 lifestyle advice only",
+            "Stage 1 hypertension (130\u2013139 / 80\u201389 mmHg) \u2013 monitor and advise",
+            "Stage 2 hypertension (\u2265140/90 mmHg) \u2013 requires medical review and documentation"
+          ],
+          "correct_answer": 3,
+          "points": 15,
+          "explanation": "152/94 mmHg (systolic \u2265140 AND diastolic \u226590) = Stage 2 hypertension. This requires: documentation in the patient record, escalation to the doctor/nurse in charge, and patient education. Never discharge without actioning an abnormal reading."
+        }
+      ]
+    },
+    {
+      "id": "iv_insertion",
+      "title": "IV Line Insertion",
+      "description": "Demonstrate safe peripheral IV cannula insertion, including site selection, aseptic technique, and post-insertion care.",
+      "icon": "\ud83e\ude79",
+      "difficulty": "Intermediate",
+      "category": "Clinical Skills",
+      "time_limit": 540,
+      "pass_mark": 70,
+      "patient": {
+        "name": "Ms. Priya Sharma",
+        "age": 29,
+        "gender": "Female",
+        "condition": "Post-appendectomy day 1. Prescribed IV cefazolin 1g q8h. ALLERGY: Penicillin.",
+        "vitals": { "bp": "118/74", "hr": 88, "rr": 16, "temp": 37.4, "spo2": 99 }
+      },
+      "steps": [
+        {
+          "index": 0,
+          "type": "single_select",
+          "title": "Verify the Order",
+          "prompt": "Before preparing IV access for Ms. Sharma, what is your FIRST action?",
+          "context": "You receive a handover that Ms. Sharma needs IV cannulation for antibiotic therapy.",
+          "options": [
+            "Go to the supply room and gather IV equipment immediately",
+            "Verify the doctor\u2019s written order: drug name, dose, route, frequency, duration, and check allergy status",
+            "Insert the cannula immediately to avoid delaying antibiotics",
+            "Ask the patient\u2019s family what medication she normally takes"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "Always verify the written prescribing order before any clinical intervention. Confirm: drug name, dose, route, frequency, prescriber signature, and the patient\u2019s allergy status. An unverified order must be clarified before proceeding."
+        },
+        {
+          "index": 1,
+          "type": "single_select",
+          "title": "Allergy Safety Check",
+          "prompt": "Ms. Sharma\u2019s wristband shows \u2018PENICILLIN ALLERGY.\u2019 She is prescribed cefazolin (a 1st-generation cephalosporin). What do you do?",
+          "context": "Cephalosporins and penicillins both contain a beta-lactam ring. Cross-reactivity is possible.",
+          "options": [
+            "Administer cefazolin as prescribed \u2013 it is not penicillin",
+            "Hold the medication and contact the prescribing doctor to discuss potential cross-reactivity before proceeding",
+            "Give a reduced dose of cefazolin to minimise risk",
+            "Switch to oral antibiotics without consulting the doctor"
+          ],
+          "correct_answer": 1,
+          "points": 20,
+          "explanation": "~1\u201310% cross-reactivity exists between penicillins and cephalosporins. With a known penicillin allergy, you MUST contact the prescribing doctor before administering any cephalosporin. This is a critical patient safety step \u2013 document the allergy check."
+        },
+        {
+          "index": 2,
+          "type": "multi_select",
+          "title": "Gather Supplies",
+          "prompt": "Select ALL supplies needed for peripheral IV cannula insertion.",
+          "context": "The doctor has confirmed it is safe to proceed. Gather your equipment before approaching the patient.",
+          "options": [
+            "IV cannula (18G or 20G)",
+            "Tourniquet",
+            "Chlorhexidine or alcohol swab",
+            "Transparent semi-permeable dressing (e.g. Tegaderm)",
+            "10 mL saline flush",
+            "Non-sterile gloves",
+            "Sharps container within arm\u2019s reach",
+            "Blood glucose meter"
+          ],
+          "correct_answer": [0, 1, 2, 3, 4, 5, 6],
+          "partial_credit": true,
+          "points": 15,
+          "explanation": "A blood glucose meter is not needed for IV cannulation. All other items are required: cannula, tourniquet, antiseptic swab, transparent dressing, saline flush, gloves, and a nearby sharps container (never leave the bedside to discard)."
+        },
+        {
+          "index": 3,
+          "type": "single_select",
+          "title": "IV Site Selection",
+          "prompt": "When choosing a peripheral IV site, which principle should guide your selection?",
+          "context": "Ms. Sharma is right-handed. You are assessing veins in both arms.",
+          "options": [
+            "Always use the antecubital fossa first \u2013 it has the largest vein",
+            "Start with the most DISTAL suitable site on the non-dominant arm, moving proximally only if needed",
+            "Select the site most convenient for the nurse",
+            "Always use the dominant hand for better patient compliance"
+          ],
+          "correct_answer": 1,
+          "points": 15,
+          "explanation": "Start distally (hand/wrist) on the non-dominant arm to preserve proximal sites for future access. Moving distal\u2192proximal maintains options. Non-dominant arm causes less functional impairment for the patient during hospital stay."
+        },
+        {
+          "index": 4,
+          "type": "single_select",
+          "title": "Correct Insertion Sequence",
+          "prompt": "You have selected a vein on Ms. Sharma\u2019s forearm. Identify the CORRECT sequence of steps: (1) Apply tourniquet, (2) Clean site with antiseptic and allow to DRY, (3) Insert cannula bevel-up at 15\u201330\u00b0, (4) Advance cannula while withdrawing stylet, (5) Release tourniquet when flashback seen",
+          "context": "Aseptic non-touch technique (ANTT) must be maintained throughout.",
+          "options": [
+            "2 \u2192 1 \u2192 3 \u2192 4 \u2192 5",
+            "1 \u2192 2 \u2192 3 \u2192 5 \u2192 4",
+            "3 \u2192 1 \u2192 2 \u2192 5 \u2192 4",
+            "1 \u2192 3 \u2192 2 \u2192 4 \u2192 5"
+          ],
+          "correct_answer": 1,
+          "points": 20,
+          "explanation": "Correct sequence: (1) Tourniquet to engorge vein \u2192 (2) Clean and WAIT for antiseptic to DRY \u2192 (3) Insert bevel-up at 15\u201330\u00b0 \u2192 (5) Release tourniquet on flashback \u2192 (4) Advance cannula hub while withdrawing stylet. NEVER touch the cleaned site after drying."
+        },
+        {
+          "index": 5,
+          "type": "single_select",
+          "title": "Post-Insertion Steps",
+          "prompt": "Blood return is confirmed and the cannula is advanced. What is the NEXT step?",
+          "context": "The cannula is in position. You must now secure it safely.",
+          "options": [
+            "Start the IV infusion immediately",
+            "Apply digital pressure proximal to tip, safely discard the stylet into the sharps bin, apply transparent dressing, then flush with 10 mL saline to confirm patency",
+            "Apply a tight pressure bandage over the site",
+            "Check blood pressure before flushing"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "After advancing: apply digital pressure to prevent blood flow, SAFELY discard stylet into sharps bin (NEVER resheath \u2013 needlestick risk), apply transparent dressing, then flush 10 mL saline to confirm patency and exclude infiltration."
+        },
+        {
+          "index": 6,
+          "type": "single_select",
+          "title": "Documentation",
+          "prompt": "What must you document after successfully inserting the IV cannula?",
+          "context": "Accurate documentation is a legal and professional requirement.",
+          "options": [
+            "Date of insertion only",
+            "Date and time, site location, cannula gauge, number of attempts, patient tolerance, dressing applied, flush performed, and your full name and designation",
+            "Cannula gauge and your initials only",
+            "Documentation is only required if the insertion was difficult"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "Documentation must include: date/time, site (e.g. \u2018right forearm cephalic vein\u2019), gauge, number of attempts, patient tolerance, dressing type, saline flush confirmed, and your full name + designation. This is a medicolegal requirement."
+        }
+      ]
+    },
+    {
+      "id": "medication_admin",
+      "title": "Medication Administration \u2013 5 Rights",
+      "description": "Apply the 5 Rights framework to safely prepare and administer oral medication to a ward patient.",
+      "icon": "\ud83d\udc8a",
+      "difficulty": "Beginner",
+      "category": "Medication Safety",
+      "time_limit": 420,
+      "pass_mark": 70,
+      "patient": {
+        "name": "Mr. Thomas Becker",
+        "age": 71,
+        "gender": "Male",
+        "condition": "Admitted with cardiac failure. Prescribed furosemide 40mg oral daily at 08:00. Note: Thomas Beckett (different patient) is in the adjacent bed.",
+        "vitals": { "bp": "148/88", "hr": 92, "rr": 18, "temp": 37.0, "spo2": 95 }
+      },
+      "steps": [
+        {
+          "index": 0,
+          "type": "single_select",
+          "title": "Check the Prescription",
+          "prompt": "You receive a prescription chart for furosemide 40mg oral. What is your FIRST action?",
+          "context": "You are beginning medication rounds at the nursing station.",
+          "options": [
+            "Immediately collect furosemide from the medication trolley",
+            "Verify the prescription is complete: prescriber signature, legible drug name, dose, route, frequency, and date",
+            "Ask the patient if they need their medication",
+            "Calculate the dose before checking the prescription"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "Always verify the prescription is legally complete before acting. A valid prescription requires: generic drug name, dose, route, frequency, date, and prescriber signature. An incomplete or illegible prescription must be clarified \u2013 never guess."
+        },
+        {
+          "index": 1,
+          "type": "single_select",
+          "title": "Right Patient \u2013 Identity Check",
+          "prompt": "You approach the bay. Thomas Becker and Thomas Beckett are in adjacent beds. How do you confirm the RIGHT patient?",
+          "context": "This is the most critical safety step \u2013 wrong-patient medication errors are a leading cause of hospital harm.",
+          "options": [
+            "Ask \u2018Are you Mr. Becker?\u2019 and accept their yes/no answer",
+            "Use TWO patient identifiers: ask the patient to state their full name AND date of birth, then cross-reference with the wristband and medication chart",
+            "Ask the adjacent patient which one is Mr. Becker",
+            "Use the bed number as it matches the prescription"
+          ],
+          "correct_answer": 1,
+          "points": 20,
+          "explanation": "Always use TWO independent identifiers (full name + date of birth). Never accept a closed yes/no answer. The wristband is the gold standard \u2013 cross-reference with the medication chart. Bed numbers are NOT reliable identifiers (patients move)."
+        },
+        {
+          "index": 2,
+          "type": "single_select",
+          "title": "Right Medication",
+          "prompt": "The prescription reads \u2018furosemide.\u2019 On the trolley you find: Furosemide 40mg tablets, Furosemide 20mg tablets, Frusemide 80mg tablets, and Spironolactone 25mg tablets. Which do you select?",
+          "context": "Note: \u2018Frusemide\u2019 and \u2018Furosemide\u2019 are the same drug (different international spellings).",
+          "options": [
+            "Spironolactone 25mg \u2013 also used in cardiac failure",
+            "Frusemide 80mg tablet \u2013 same drug, just stronger",
+            "Furosemide 40mg tablet \u2013 exact prescribed dose in one tablet",
+            "Either 20mg or 40mg \u2013 they\u2019re both furosemide"
+          ],
+          "correct_answer": 2,
+          "points": 15,
+          "explanation": "Select Furosemide 40mg \u2013 the exact prescribed dose in a single tablet. Spironolactone is a different drug. The 80mg tablet doubles the dose. Using 20mg requires dose calculation \u2013 always use the closest available strength to avoid calculation errors."
+        },
+        {
+          "index": 3,
+          "type": "input",
+          "title": "Right Dose \u2013 Calculation",
+          "prompt": "The 40mg tablet is unavailable. Stock: furosemide 20mg/tablet. Prescribed dose: 40mg. How many tablets do you give?",
+          "context": "Formula: Dose required \u00f7 Dose available \u00d7 1 tablet = number of tablets",
+          "input_type": "number",
+          "unit": "tablets",
+          "placeholder": "Enter number of tablets",
+          "correct_value": 2,
+          "tolerance": 0,
+          "points": 20,
+          "explanation": "Calculation: 40mg \u00f7 20mg per tablet = 2 tablets. Always double-check medication calculations, especially for high-alert drugs. Ask a colleague to independently verify if unsure \u2013 this is best practice and required in many facilities."
+        },
+        {
+          "index": 4,
+          "type": "single_select",
+          "title": "Right Route",
+          "prompt": "Prescription states \u2018furosemide 40mg ORAL daily.\u2019 You discover Mr. Becker is NBM (nil by mouth) for a procedure this afternoon. What do you do?",
+          "context": "NBM orders mean the patient must not eat or drink anything.",
+          "options": [
+            "Give the tablet anyway \u2013 it is a small amount to swallow",
+            "Crush the tablet and mix it with water",
+            "Withhold the medication and contact the prescribing doctor to review the route of administration",
+            "Give the medication rectally as an alternative"
+          ],
+          "correct_answer": 2,
+          "points": 15,
+          "explanation": "When the prescribed route is contraindicated (NBM, dysphagia, vomiting), WITHHOLD and immediately contact the prescribing doctor. They may order IV furosemide instead, or defer the dose. Never crush medications without explicit pharmacist/doctor approval."
+        },
+        {
+          "index": 5,
+          "type": "single_select",
+          "title": "Right Time",
+          "prompt": "Why is furosemide (a loop diuretic) typically prescribed in the MORNING rather than the evening?",
+          "context": "Furosemide produces a strong diuretic effect that begins within 30\u201360 minutes and lasts 4\u20136 hours.",
+          "options": [
+            "Morning medications are simply easier to administer",
+            "To avoid excessive urination during the night, which disrupts sleep and increases falls risk",
+            "Furosemide is only effective in the morning",
+            "Hospital policy requires all cardiac medications at 8am"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "Furosemide causes significant diuresis. Morning dosing means the peak effect occurs during waking hours. Evening dosing leads to overnight urination, disrupting sleep and dramatically increasing the risk of falls in elderly or unsteady patients."
+        },
+        {
+          "index": 6,
+          "type": "single_select",
+          "title": "Documentation",
+          "prompt": "After administering the medication, when and how do you document it?",
+          "context": "Medication documentation is both a professional and medicolegal requirement.",
+          "options": [
+            "At the end of your shift to complete all documentation together",
+            "Immediately after administration by signing the Medication Administration Record (MAR) with your name, designation, and time",
+            "Ask a colleague to countersign the MAR on your behalf",
+            "Document it in advance before administering to save time"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "Document IMMEDIATELY after administration (never before). Sign the MAR with full name, designation, and exact time. Pre-emptive documentation is dangerous: if interrupted before administering, a second nurse may unknowingly give a second dose."
+        }
+      ]
+    },
+    {
+      "id": "cpr",
+      "title": "CPR \u2013 Basic Life Support",
+      "description": "Demonstrate the correct BLS algorithm for adult cardiac arrest, including chest compressions, rescue breaths, and AED use.",
+      "icon": "\u2764\ufe0f",
+      "difficulty": "Advanced",
+      "category": "Emergency Skills",
+      "time_limit": 480,
+      "pass_mark": 70,
+      "patient": {
+        "name": "Mr. Kwame Osei",
+        "age": 55,
+        "gender": "Male",
+        "condition": "Found collapsed and unresponsive in the hospital corridor. No obvious trauma.",
+        "vitals": { "bp": "---", "hr": "---", "rr": "0", "temp": "---", "spo2": "---" }
+      },
+      "steps": [
+        {
+          "index": 0,
+          "type": "single_select",
+          "title": "Scene Safety & Responsiveness",
+          "prompt": "You find Mr. Osei collapsed in the corridor. What are your FIRST two actions in the correct order?",
+          "context": "Remember the BLS algorithm: DRS-ABCD (Danger \u2192 Response \u2192 Send for help \u2192 Airway \u2192 Breathing \u2192 CPR \u2192 Defibrillation)",
+          "options": [
+            "Start chest compressions immediately \u2013 time is critical",
+            "Check for danger to yourself/bystanders, THEN check responsiveness (shake shoulders, shout \u2018Are you OK?\u2019 at both ears)",
+            "Call the resuscitation team first, then approach the patient",
+            "Open the airway first, then assess responsiveness"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "DRS: Danger first \u2013 only approach if the scene is safe. Then Response: kneel, shake shoulders firmly, shout \u2018Are you OK?\u2019 into both ears (in case of unilateral deafness). Never rush to the patient without checking for danger."
+        },
+        {
+          "index": 1,
+          "type": "single_select",
+          "title": "Call for Help",
+          "prompt": "Mr. Osei is unresponsive. What is your NEXT action?",
+          "context": "You are alone in the corridor. A bystander is visible nearby.",
+          "options": [
+            "Start CPR alone without calling for help first",
+            "Call out loudly for help and specifically direct a bystander: \u2018You \u2013 call the emergency number NOW and bring the AED\u2019",
+            "Fetch the AED yourself before starting CPR",
+            "Wait 1 minute before calling for help to fully assess the patient"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "SHOUT for help immediately. Use specific direction to overcome the bystander effect (\u2018You in the red shirt \u2013 call emergency services NOW\u2019). Assign one person to the AED. If alone, make the emergency call yourself, then start CPR."
+        },
+        {
+          "index": 2,
+          "type": "single_select",
+          "title": "Assess Breathing",
+          "prompt": "You open the airway with head-tilt/chin-lift. How do you assess for normal breathing?",
+          "context": "Agonal breathing (occasional gasps or sighs) is NOT normal breathing \u2013 treat it as cardiac arrest.",
+          "options": [
+            "Feel for a carotid pulse for 10\u201315 seconds",
+            "Look, listen, and feel for NORMAL breathing for NO MORE than 10 seconds",
+            "Ask a bystander if they saw the patient breathing recently",
+            "Wait for monitoring equipment to arrive before assessing"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "Look (chest rise), listen (breath sounds at mouth), feel (air on cheek) for NO MORE than 10 seconds. If in doubt or if breathing is only agonal gasps \u2013 treat as cardiac arrest and start CPR immediately."
+        },
+        {
+          "index": 3,
+          "type": "single_select",
+          "title": "Hand Position for Compressions",
+          "prompt": "Mr. Osei has no normal breathing. Where do you place your hands for adult chest compressions?",
+          "context": "Correct hand position ensures effective cardiac output and prevents internal injuries.",
+          "options": [
+            "Upper third of the sternum",
+            "Centre of the chest on the lower half of the sternum",
+            "Left side of the chest directly over the heart",
+            "Upper abdomen, just below the ribcage"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "Place the HEEL of your hand on the CENTRE of the chest (lower half of sternum). Interlock fingers, keep arms straight, compress vertically downward 5\u20136 cm at 100\u2013120/min. Allow FULL chest recoil between compressions."
+        },
+        {
+          "index": 4,
+          "type": "cpr_compression",
+          "title": "Perform Compressions",
+          "prompt": "Perform 30 chest compressions! Click COMPRESS at 100\u2013120 per minute. The simulation runs for 18 seconds.",
+          "context": "Target: ~30 compressions in 15\u201318 seconds. Rate 100\u2013120/min. Allow full chest recoil between each compression. A metronome guide is shown \u2013 aim to match it.",
+          "cpr_display": {
+            "time_window_seconds": 18,
+            "target_compressions": 30,
+            "display_rate_min": 100,
+            "display_rate_max": 120
+          },
+          "cpr_validation": {
+            "min_compressions": 27,
+            "max_compressions": 36,
+            "min_rate_per_min": 100,
+            "max_rate_per_min": 120
+          },
+          "points": 30,
+          "explanation": "AHA/ERC guidelines: 100\u2013120 compressions/min at 5\u20136 cm depth with full chest recoil. Full recoil is critical \u2013 it allows the heart to refill with blood between compressions. Minimise interruptions to <10 seconds."
+        },
+        {
+          "index": 5,
+          "type": "single_select",
+          "title": "Rescue Breaths",
+          "prompt": "After 30 compressions, you deliver rescue breaths. What is the correct technique?",
+          "context": "Compression-to-ventilation ratio for adult BLS: 30:2",
+          "options": [
+            "Give 1 breath over 2 seconds",
+            "Give 2 breaths, each over approximately 1 second, watching for visible chest rise",
+            "Give 5 rapid puffs as quickly as possible",
+            "Skip breaths entirely and continue compressions only"
+          ],
+          "correct_answer": 1,
+          "points": 15,
+          "explanation": "After 30 compressions: head-tilt/chin-lift, pinch nose, give 2 breaths each over ~1 second, watching for chest rise. Do NOT over-inflate (causes gastric distension and aspiration). Resume compressions immediately \u2013 minimise pause to <10 seconds."
+        },
+        {
+          "index": 6,
+          "type": "single_select",
+          "title": "AED Use",
+          "prompt": "The AED arrives while CPR is ongoing. What is the correct course of action?",
+          "context": "Each minute without defibrillation in VF/VT decreases survival by ~10%. Time is critical.",
+          "options": [
+            "Stop CPR completely and wait for a doctor to authorise AED use",
+            "Continue CPR only \u2013 AED should only be used by trained paramedics",
+            "Switch on the AED immediately. While the second rescuer continues CPR, apply the pads. Follow AED voice/visual prompts. Minimise CPR interruptions.",
+            "Use the AED only after 5 cycles of CPR"
+          ],
+          "correct_answer": 2,
+          "points": 15,
+          "explanation": "Switch on AED and follow prompts immediately. Apply pads to bare dry skin (right subclavicular + left lateral axillary). Continue CPR while pads are being applied. Stand clear ONLY when AED says to analyse/shock. Resume CPR immediately after each shock \u2013 do not check pulse first."
+        }
+      ]
+    },
+    {
+      "id": "patient_assessment",
+      "title": "Patient Assessment \u2013 ABCDE",
+      "description": "Perform a structured ABCDE assessment of a deteriorating ward patient and escalate using SBAR communication.",
+      "icon": "\ud83e\ude7a",
+      "difficulty": "Intermediate",
+      "category": "Clinical Assessment",
+      "time_limit": 480,
+      "pass_mark": 70,
+      "patient": {
+        "name": "Mrs. Elena Vasquez",
+        "age": 68,
+        "gender": "Female",
+        "condition": "Known COPD, admitted with community-acquired pneumonia. Ward staff: \u2018She doesn\u2019t look right.\u2019",
+        "vitals": { "bp": "94/60", "hr": 112, "rr": 26, "temp": 38.9, "spo2": 88 }
+      },
+      "steps": [
+        {
+          "index": 0,
+          "type": "single_select",
+          "title": "A \u2013 Airway",
+          "prompt": "In ABCDE, \u2018A\u2019 stands for Airway. Mrs. Vasquez opens her eyes and speaks to you in short sentences. What does this tell you about her airway?",
+          "context": "ABCDE must always be assessed in order \u2013 never skip ahead. Treat life-threatening findings at each step before moving on.",
+          "options": [
+            "Airway assessment is complete \u2013 move straight to Breathing",
+            "Her airway is currently patent (she can speak), but this may change \u2013 monitor closely and reassess after each intervention",
+            "She needs immediate airway intervention despite being able to speak",
+            "Since she can speak, airway is not a concern for this scenario"
+          ],
+          "correct_answer": 1,
+          "points": 15,
+          "explanation": "Speaking in sentences = patent airway at that moment. However, airways can deteriorate rapidly (secretions, fatigue, declining GCS). Note it as \u2018currently patent\u2019 and reassess after every intervention. Signs of compromise: stridor, gurgling, hoarse voice."
+        },
+        {
+          "index": 1,
+          "type": "multi_select",
+          "title": "B \u2013 Breathing Assessment",
+          "prompt": "Select ALL observations to assess and record under \u2018B \u2013 Breathing.\u2019",
+          "context": "Mrs. Vasquez is breathing. You need to quantify and characterise her respiratory status fully.",
+          "options": [
+            "Respiratory rate (count for a FULL 60 seconds)",
+            "Oxygen saturation (SpO\u2082) via pulse oximetry",
+            "Chest expansion symmetry",
+            "Use of accessory muscles (neck/intercostal/subcostal)",
+            "Blood glucose level",
+            "Skin colour and presence of central cyanosis",
+            "Capillary refill time (CRT)",
+            "Auscultation of breath sounds"
+          ],
+          "correct_answer": [0, 1, 2, 3, 5, 7],
+          "partial_credit": true,
+          "points": 15,
+          "explanation": "Blood glucose is assessed under \u2018D\u2019 (Disability). Capillary refill time belongs to \u2018C\u2019 (Circulation). All other options are appropriate Breathing assessments. Respiratory rate is the MOST sensitive early warning sign of clinical deterioration."
+        },
+        {
+          "index": 2,
+          "type": "multi_select",
+          "title": "C \u2013 Circulation Assessment",
+          "prompt": "Mrs. Vasquez\u2019s RR is 26/min, SpO\u2082 88%. Now assess \u2018C \u2013 Circulation.\u2019 Select ALL relevant parameters.",
+          "context": "Circulation assesses cardiovascular perfusion and fluid status.",
+          "options": [
+            "Heart rate and rhythm",
+            "Blood pressure",
+            "Capillary refill time (CRT \u2013 normal <2 seconds)",
+            "Skin temperature and colour (mottling, pallor, cyanosis)",
+            "Respiratory rate",
+            "Urine output (normal >0.5 mL/kg/hr)",
+            "Glasgow Coma Scale (GCS)"
+          ],
+          "correct_answer": [0, 1, 2, 3, 5],
+          "partial_credit": true,
+          "points": 15,
+          "explanation": "Respiratory rate belongs to \u2018B\u2019 (Breathing). GCS/AVPU belongs to \u2018D\u2019 (Disability). Circulation parameters: HR, BP, CRT, skin temperature/colour, and urine output. CRT >2 seconds indicates poor peripheral perfusion."
+        },
+        {
+          "index": 3,
+          "type": "single_select",
+          "title": "D \u2013 Disability",
+          "prompt": "Under \u2018D \u2013 Disability,\u2019 which tool rapidly assesses level of consciousness in an acute clinical setting?",
+          "context": "Mrs. Vasquez\u2019s BP is 94/60 mmHg, HR 112 bpm. You must also check blood glucose under \u2018D.\u2019",
+          "options": [
+            "AVPU scale (Alert / Voice / Pain / Unresponsive) or Glasgow Coma Scale (GCS)",
+            "CAGE questionnaire (alcohol dependence screening)",
+            "MMSE (Mini-Mental State Examination \u2013 for dementia assessment)",
+            "PHQ-9 (depression screening tool)"
+          ],
+          "correct_answer": 0,
+          "points": 15,
+          "explanation": "AVPU is a rapid bedside tool: Alert, Voice (responds to voice), Pain (responds to pain stimulus), Unresponsive. GCS provides more granular data (Eye 1\u20134 + Verbal 1\u20135 + Motor 1\u20136 = 3\u201315). ALSO check blood glucose under \u2018D\u2019 \u2013 hypoglycaemia can mimic neurological emergencies."
+        },
+        {
+          "index": 4,
+          "type": "single_select",
+          "title": "E \u2013 Exposure",
+          "prompt": "During \u2018E \u2013 Exposure,\u2019 what critical balance must you maintain?",
+          "context": "Exposure means examining the patient fully to detect hidden problems (wounds, rashes, swelling, oedema).",
+          "options": [
+            "Speed of assessment versus documentation accuracy",
+            "Adequate clinical exposure for a thorough examination versus maintaining patient dignity and preventing hypothermia",
+            "Family presence in the room versus clinical efficiency",
+            "Nursing workload versus assessment thoroughness"
+          ],
+          "correct_answer": 1,
+          "points": 10,
+          "explanation": "Expose enough to perform a thorough examination (limbs, abdomen, back if required) while: using screens for privacy, keeping the patient covered except the area being examined, and replacing covers promptly to prevent hypothermia (especially in sepsis/shock)."
+        },
+        {
+          "index": 5,
+          "type": "single_select",
+          "title": "Clinical Interpretation",
+          "prompt": "Mrs. Vasquez: RR 26, SpO\u2082 88%, BP 94/60, HR 112, Temp 38.9\u00b0C, GCS 13/15. She has COPD. What is the MOST URGENT immediate intervention?",
+          "context": "She has hypoxia, hypotension, tachycardia, fever, and mild confusion. She needs immediate management.",
+          "options": [
+            "Administer oral fluids and reassess in 1 hour",
+            "Apply supplemental oxygen targeting 88\u201392% SpO\u2082 (COPD-specific target) and reassess immediately",
+            "Take blood cultures before initiating any treatment",
+            "Document findings and report at the next ward round"
+          ],
+          "correct_answer": 1,
+          "points": 15,
+          "explanation": "Immediate priority: correct hypoxia. In COPD, target SpO\u2082 88\u201392% (NOT the standard 94\u201398%) to avoid suppressing the hypoxic respiratory drive. Apply controlled low-flow oxygen via nasal cannula or Venturi mask. Reassess SpO\u2082 continuously. Other interventions (IV fluids, cultures, antibiotics) follow oxygen."
+        },
+        {
+          "index": 6,
+          "type": "single_select",
+          "title": "SBAR Communication",
+          "prompt": "You escalate Mrs. Vasquez\u2019s condition to the senior doctor using SBAR. What does SBAR stand for?",
+          "context": "SBAR is the international standardised framework for clinical escalation and handover communication.",
+          "options": [
+            "Symptoms, Background, Assessment, Referral",
+            "Situation, Background, Assessment, Recommendation",
+            "Status, Brief, Action, Response",
+            "Safety, Background, Aims, Report"
+          ],
+          "correct_answer": 1,
+          "points": 15,
+          "explanation": "SBAR: Situation (who you are, patient details, why you\u2019re calling), Background (relevant history, current treatment), Assessment (your clinical findings \u2013 RR, SpO\u2082, BP, HR, Temp, GCS), Recommendation (what you need: immediate bedside review, specific orders). This structured format prevents information loss during critical handovers."
+        }
+      ]
+    }
+  ]
+}
