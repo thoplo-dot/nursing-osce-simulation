@@ -6,7 +6,7 @@ import copy
 from datetime import datetime
 
 app = Flask(__name__)
-app.secret_key = 'osce-nursing-sim-secret-2024'
+app.secret_key = os.environ.get('SECRET_KEY', 'osce-nursing-sim-secret-2024')
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -278,9 +278,12 @@ def leaderboard():
 
 
 if __name__ == '__main__':
+    import os
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_ENV') != 'production'
     print("\n" + "=" * 52)
     print("  NurseSim OSCE – Nursing Simulation System")
     print("=" * 52)
-    print("  Open http://localhost:5000 in your browser")
+    print(f"  Open http://localhost:{port} in your browser")
     print("=" * 52 + "\n")
-    app.run(debug=True, port=5000)
+    app.run(debug=debug, host='0.0.0.0', port=port)
